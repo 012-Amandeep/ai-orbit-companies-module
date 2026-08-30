@@ -14,16 +14,32 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-10 text-zinc-400">
 
-          <Link href="/companies">
+          <Link
+            href="/companies"
+            className="hover:text-white transition"
+          >
             Companies
           </Link>
 
-          <Link href="#">
-            Resources
+          <Link
+            href="/compare"
+            className="hover:text-white transition"
+          >
+            Compare
           </Link>
 
-          <Link href="#">
-            Newsletter
+          <Link
+            href="/saved"
+            className="hover:text-white transition"
+          >
+            Saved
+          </Link>
+
+          <Link
+            href="#"
+            className="hover:text-white transition"
+          >
+            Resources
           </Link>
 
         </div>

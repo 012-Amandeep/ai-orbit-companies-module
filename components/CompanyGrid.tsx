@@ -1,7 +1,10 @@
 import CompanyCard from "./CompanyCard";
-import { companies } from "../data/companies";
 
-export default function CompanyGrid() {
+export default function CompanyGrid({
+  companies,
+}: {
+  companies: any[];
+}) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {companies.map((company) => (
