@@ -22,13 +22,27 @@ export default function SavedCompanies() {
 
   if (savedCompanies.length === 0) {
     return (
-      <div className="text-center py-20">
-        <h2 className="text-2xl font-semibold">
-          No saved companies
+      <div
+        className="
+          border
+          border-zinc-800
+          bg-zinc-950
+          rounded-3xl
+          p-16
+          text-center
+        "
+      >
+        <div className="text-6xl mb-6">
+          ⭐
+        </div>
+
+        <h2 className="text-3xl font-bold mb-3">
+          No Saved Companies
         </h2>
 
-        <p className="text-zinc-500 mt-2">
-          Save companies to see them here.
+        <p className="text-zinc-400 max-w-md mx-auto">
+          Start exploring AI companies and save your
+          favorites to quickly access them later.
         </p>
       </div>
     );

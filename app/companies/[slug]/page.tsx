@@ -16,7 +16,7 @@ export default async function CompanyDetailPage({
     return (
       <main className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">
+          <h1 className="text-5xl font-bold mb-4">
             Company Not Found
           </h1>
 
@@ -24,7 +24,7 @@ export default async function CompanyDetailPage({
             href="/companies"
             className="text-purple-400 hover:text-purple-300"
           >
-            ← Back to Companies
+            Back to Companies
           </Link>
         </div>
       </main>
@@ -37,159 +37,274 @@ export default async function CompanyDetailPage({
 
   return (
     <main className="min-h-screen bg-black text-white">
-      <div className="max-w-6xl mx-auto px-6 py-16">
+      {/* HERO */}
+      <section className="border-b border-zinc-900">
+        <div className="max-w-7xl mx-auto px-6 py-20">
 
-        {/* Back Button */}
-        <Link
-          href="/companies"
-          className="text-zinc-400 hover:text-white transition"
-        >
-          ← Back to Companies
-        </Link>
+          <div className="text-sm text-zinc-500 mb-8">
+            <Link
+              href="/companies"
+              className="hover:text-white transition"
+            >
+              Companies
+            </Link>
 
-        {/* Hero */}
-        <div className="mt-10 flex items-center gap-6">
-          <div className="text-7xl">
-            {company.logo}
-          </div>
+            <span className="mx-2">/</span>
 
-          <div>
-            <h1 className="text-5xl font-bold">
+            <span className="text-zinc-300">
               {company.name}
-            </h1>
-
-            <p className="text-purple-400 text-lg mt-2">
-              {company.category}
-            </p>
+            </span>
           </div>
+
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-10">
+
+            <div className="flex items-center gap-6">
+
+              <div
+                className="
+                  w-24
+                  h-24
+                  rounded-3xl
+                  bg-gradient-to-br
+                  from-violet-600
+                  to-purple-800
+                  flex
+                  items-center
+                  justify-center
+                  text-5xl
+                  shadow-lg
+                  shadow-purple-500/20
+                "
+              >
+                {company.logo}
+              </div>
+
+              <div>
+
+                <span
+                  className="
+                    inline-flex
+                    px-4
+                    py-1.5
+                    rounded-full
+                    text-sm
+                    bg-purple-500/10
+                    border
+                    border-purple-500/30
+                    text-purple-300
+                    mb-4
+                  "
+                >
+                  {company.category}
+                </span>
+
+                <h1 className="text-5xl md:text-6xl font-bold">
+                  {company.name}
+                </h1>
+
+                <p className="text-zinc-400 mt-4 max-w-2xl">
+                  {company.description}
+                </p>
+
+              </div>
+
+            </div>
+
+            <a
+              href={company.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                px-7
+                py-4
+                rounded-2xl
+                bg-gradient-to-r
+                from-violet-600
+                to-purple-600
+                hover:from-violet-500
+                hover:to-purple-500
+                transition
+                font-medium
+                shadow-lg
+                shadow-purple-500/20
+              "
+            >
+              Visit Website →
+            </a>
+
+          </div>
+
         </div>
+      </section>
 
-        {/* Overview */}
-        <div className="mt-10 bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
-          <h2 className="text-2xl font-semibold mb-4">
-            Overview
-          </h2>
+      <div className="max-w-7xl mx-auto px-6 py-16">
 
-          <p className="text-zinc-300 leading-relaxed">
-            {company.description}
-          </p>
-        </div>
+        {/* STATS */}
 
-        {/* Stats */}
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
+        <div className="grid md:grid-cols-4 gap-6 mb-14">
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-            <p className="text-zinc-500 text-sm">
+          <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+            <p className="text-zinc-500 text-sm mb-2">
               Founded
             </p>
 
-            <p className="text-3xl font-bold mt-2">
+            <p className="text-3xl font-bold">
               {company.founded}
             </p>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-            <p className="text-zinc-500 text-sm">
+          <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+            <p className="text-zinc-500 text-sm mb-2">
               Employees
             </p>
 
-            <p className="text-3xl font-bold mt-2">
+            <p className="text-3xl font-bold">
               {company.employees}
             </p>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
-            <p className="text-zinc-500 text-sm">
+          <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+            <p className="text-zinc-500 text-sm mb-2">
               Headquarters
             </p>
 
-            <p className="text-xl font-bold mt-2">
+            <p className="text-lg font-semibold">
               {company.headquarters}
+            </p>
+          </div>
+
+          <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+            <p className="text-zinc-500 text-sm mb-2">
+              Category
+            </p>
+
+            <p className="text-lg font-semibold">
+              {company.category}
             </p>
           </div>
 
         </div>
 
-        {/* Tags */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-semibold mb-5">
-            Tags
+        {/* OVERVIEW */}
+
+        <div
+          className="
+            bg-zinc-950
+            border
+            border-zinc-800
+            rounded-3xl
+            p-8
+            mb-14
+          "
+        >
+          <h2 className="text-2xl font-bold mb-5">
+            Overview
+          </h2>
+
+          <p className="text-zinc-400 leading-8">
+            {company.description}
+          </p>
+        </div>
+
+        {/* TAGS */}
+
+        <div className="mb-16">
+
+          <h2 className="text-2xl font-bold mb-6">
+            Technologies & Tags
           </h2>
 
           <div className="flex flex-wrap gap-3">
+
             {company.tags.map((tag) => (
               <span
                 key={tag}
                 className="
-                  px-4 py-2
+                  px-4
+                  py-2
                   rounded-full
-                  bg-purple-600/20
-                  border border-purple-500/30
-                  text-purple-300
+                  bg-zinc-950
+                  border
+                  border-zinc-800
+                  text-zinc-300
+                  hover:border-purple-500
+                  hover:text-white
+                  transition
                 "
               >
                 {tag}
               </span>
             ))}
+
           </div>
+
         </div>
 
-        {/* Website */}
-        <div className="mt-10">
-          <a
-            href={company.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-block
-              px-6 py-3
-              rounded-xl
-              bg-purple-600
-              hover:bg-purple-500
-              transition
-            "
-          >
-            Visit Website
-          </a>
-        </div>
+        {/* RELATED */}
 
-        {/* Related Companies */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-semibold mb-6">
+        <div>
+
+          <h2 className="text-2xl font-bold mb-8">
             Related Companies
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-6">
 
             {relatedCompanies.map((related) => (
               <Link
                 key={related.id}
                 href={`/companies/${related.id}`}
                 className="
-                  bg-zinc-900
+                  bg-zinc-950
                   border
                   border-zinc-800
-                  rounded-xl
-                  p-5
+                  rounded-3xl
+                  p-6
                   hover:border-purple-500
-                  transition
+                  hover:-translate-y-1
+                  transition-all
+                  duration-300
                 "
               >
-                <div className="text-4xl">
-                  {related.logo}
+                <div className="flex items-center gap-4 mb-4">
+
+                  <div
+                    className="
+                      w-14
+                      h-14
+                      rounded-xl
+                      bg-gradient-to-br
+                      from-violet-600
+                      to-purple-800
+                      flex
+                      items-center
+                      justify-center
+                      text-2xl
+                    "
+                  >
+                    {related.logo}
+                  </div>
+
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      {related.name}
+                    </h3>
+
+                    <p className="text-sm text-purple-400">
+                      {related.category}
+                    </p>
+                  </div>
+
                 </div>
 
-                <h3 className="font-semibold mt-3">
-                  {related.name}
-                </h3>
-
-                <p className="text-zinc-400 text-sm mt-1">
-                  {related.category}
+                <p className="text-sm text-zinc-500 line-clamp-2">
+                  {related.description}
                 </p>
               </Link>
             ))}
 
           </div>
+
         </div>
 
       </div>
